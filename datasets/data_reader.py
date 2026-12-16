@@ -92,7 +92,8 @@ class DataReader:
 
         start = epoch_idx * self.batch_size
         end = start + self.batch_size
-        idxs = self.perm[start:end] * self.seq_len + self.epoch_token_offset
+        seq_ids = self.perm[start:end].astype(np.int64, copy=False)
+        idxs = seq_ids * self.seq_len + self.epoch_token_offset
 
         self.step += 1
 
